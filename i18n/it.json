@@ -1,0 +1,56 @@
+{
+  "tabs": {
+    "work": "🍅 Pomodoro",
+    "short": "Pausa breve",
+    "long": "Pausa lunga"
+  },
+  "phaseLabel": {
+    "work": "Concentrati",
+    "short": "Respira",
+    "long": "Rilassati"
+  },
+  "controls": {
+    "reset": "Ricomincia",
+    "start": "Avvia timer",
+    "pause": "Pausa timer",
+    "skip": "Salta fase"
+  },
+  "sessions": {
+    "label": "Sessioni"
+  },
+  "toggles": {
+    "soundOn": "Suoni on",
+    "soundOff": "Suoni off",
+    "notifOn": "Notifiche on",
+    "notifOff": "Notifiche"
+  },
+  "settings": {
+    "work": "🍅 Pomodoro",
+    "short": "Breve",
+    "long": "Lunga",
+    "minutes": "min"
+  },
+  "toast": {
+    "workDone": "🍅 Pomodoro completato!",
+    "breakDone": "☕ Pausa finita! Torna a lavorare.",
+    "notifEnabled": "Notifiche attivate!",
+    "notifDenied": "Permesso notifiche negato",
+    "notifBlocked": "Permesso notifiche bloccato dal browser",
+    "notifUnsupported": "Notifiche non supportate da questo browser"
+  },
+  "notification": {
+    "workTitle": "🍅 Pomodoro completato!",
+    "workBody": "Ottimo lavoro! Prenditi una pausa.",
+    "breakTitle": "☕ Pausa finita!",
+    "breakBody": "Torna a concentrarti."
+  },
+  "pageTitle": "Pomodoro Timer",
+  "documentTitle": {
+    "work": "Lavoro",
+    "break": "Pausa"
+  },
+  "a11y": {
+    "heading": "Pomodoro Timer",
+    "ringLabel": "Timer circolare"
+  }
+}

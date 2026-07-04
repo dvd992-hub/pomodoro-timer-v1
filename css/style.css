@@ -1,0 +1,453 @@
+/* =====================================================
+   Pomodoro Timer — style.css
+   ===================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-work:         #C0392B;
+  --color-work-hover:   #E74C3C;
+  --color-short:        #1D6A47;
+  --color-long:         #1A5276;
+  --white:              #ffffff;
+  --white-65:           rgba(255, 255, 255, 0.65);
+  --white-25:           rgba(255, 255, 255, 0.25);
+  --white-18:           rgba(255, 255, 255, 0.18);
+  --white-12:           rgba(255, 255, 255, 0.12);
+  --black-15:           rgba(0, 0, 0, 0.15);
+  --black-20:           rgba(0, 0, 0, 0.20);
+  --black-75:           rgba(0, 0, 0, 0.75);
+  --font-sans:          system-ui, -apple-system, sans-serif;
+  --font-mono:          'SF Mono', 'Fira Code', 'Courier New', monospace;
+  --radius-sm:          8px;
+  --radius-md:          10px;
+  --radius-full:        9999px;
+  --transition-base:    0.15s ease;
+  --transition-bg:      0.6s ease;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Background ---- */
+
+#bg {
+  min-height: 100vh;
+  position: relative;
+  padding: 2rem 1rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: var(--color-work);
+  transition: background var(--transition-bg);
+}
+
+/* ---- Tomato canvas ---- */
+
+#tomato-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- App container ---- */
+
+#app {
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Language switcher ---- */
+
+.lang-switch {
+  display: flex;
+  align-self: flex-end;
+  border: 1.5px solid var(--white-25);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.lang-option {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--white-65);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lang-option.active {
+  background: var(--white-18);
+  color: var(--white);
+}
+
+.lang-option:hover:not(.active) {
+  background: var(--white-12);
+  color: var(--white);
+}
+
+/* ---- Mode tabs ---- */
+
+.mode-tabs {
+  display: flex;
+  border: 1.5px solid var(--white-25);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  width: 100%;
+}
+
+.mode-tab {
+  flex: 1;
+  padding: 9px 0;
+  font-size: 13px;
+  font-weight: 400;
+  border: none;
+  background: transparent;
+  color: var(--white-65);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.mode-tab.active {
+  background: var(--white-18);
+  color: var(--white);
+  font-weight: 500;
+}
+
+.mode-tab:hover:not(.active) {
+  background: var(--white-12);
+  color: var(--white);
+}
+
+/* ---- Ring ---- */
+
+.ring-wrap {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  flex-shrink: 0;
+}
+
+svg.ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 9;
+}
+
+.ring-inner {
+  fill: rgba(0, 0, 0, 0.12);
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s linear, stroke 0.4s ease;
+}
+
+.ring-progress.break {
+  stroke: #FFD580;
+}
+
+/* ---- Timer display ---- */
+
+.timer-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  user-select: none;
+}
+
+.timer-display {
+  font-family: var(--font-mono);
+  font-size: 58px;
+  font-weight: 500;
+  letter-spacing: -3px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.timer-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---- Controls ---- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-main {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: none;
+  background: var(--white);
+  color: var(--color-work);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: background var(--transition-base), transform var(--transition-base);
+}
+
+.btn-main:hover {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.btn-main:active {
+  transform: scale(0.95);
+}
+
+.btn-main.break-mode {
+  color: var(--color-long);
+}
+
+.btn-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--white-25);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: background var(--transition-base);
+}
+
+.btn-icon:hover {
+  background: var(--white-12);
+}
+
+/* ---- Session dots ---- */
+
+.sessions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.sess-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.session-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.session-dot.done {
+  background: var(--white);
+  border-color: var(--white);
+}
+
+/* ---- Extra toggles (sound / notifications) ---- */
+
+.extras-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--black-15);
+  border-radius: var(--radius-full);
+  padding: 7px 14px;
+  cursor: pointer;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  transition: background var(--transition-base);
+}
+
+.toggle-pill:hover {
+  background: var(--black-20);
+}
+
+.toggle-pill.off {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.toggle-pill i {
+  font-size: 16px;
+}
+
+/* ---- Settings ---- */
+
+.settings-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.setting-card {
+  flex: 1;
+  background: var(--black-15);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.setting-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.setting-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.setting-val {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white);
+  font-family: var(--font-mono);
+  min-width: 26px;
+}
+
+.btn-sm {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-base);
+  line-height: 1;
+}
+
+.btn-sm:hover {
+  background: var(--white-12);
+}
+
+.suf {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---- Toast ---- */
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--black-75);
+  color: var(--white);
+  font-size: 13px;
+  padding: 9px 20px;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 99;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---- Visually hidden (accessible heading) ---- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 480px) {
+  .timer-display {
+    font-size: 48px;
+  }
+
+  .ring-wrap {
+    width: 220px;
+    height: 220px;
+  }
+
+  .settings-row {
+    flex-direction: column;
+  }
+
+  .setting-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mode-tab {
+    font-size: 11px;
+    padding: 8px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

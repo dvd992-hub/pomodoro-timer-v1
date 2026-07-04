@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Timer</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
+  <link rel="alternate icon" type="image/x-icon" href="assets/favicon/favicon.ico" />
+  <link rel="shortcut icon" href="assets/favicon/favicon.ico" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+</head>
+<body>
+
+  <div id="bg">
+    <canvas id="tomato-canvas"></canvas>
+
+    <div id="app">
+
+      <h1 class="sr-only" data-i18n="a11y.heading">Pomodoro Timer</h1>
+
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-option" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-option" data-lang="it" onclick="setLang('it')">IT</button>
+      </div>
+
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" onclick="switchMode('work')" role="tab" aria-selected="true" data-i18n="tabs.work">🍅 Pomodoro</button>
+        <button class="mode-tab" onclick="switchMode('short')" role="tab" aria-selected="false" data-i18n="tabs.short">Short break</button>
+        <button class="mode-tab" onclick="switchMode('long')" role="tab" aria-selected="false" data-i18n="tabs.long">Long break</button>
+      </div>
+
+      <div class="ring-wrap" aria-label="Circular timer">
+        <svg class="ring" viewBox="0 0 100 100">
+          <circle class="ring-bg" cx="50" cy="50" r="44"/>
+          <circle class="ring-inner" cx="50" cy="50" r="39"/>
+          <circle class="ring-progress" id="ring" cx="50" cy="50" r="44"/>
+        </svg>
+        <div class="timer-center">
+          <div class="timer-display" id="display" aria-live="polite" aria-atomic="true">25:00</div>
+          <div class="timer-label" id="phase-label" data-i18n="phaseLabel.work">Focus</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-icon" onclick="resetTimer()" aria-label="Restart" data-i18n-aria="controls.reset">
+          <i class="ti ti-refresh" aria-hidden="true"></i>
+        </button>
+        <button class="btn-main" id="main-btn" onclick="toggleTimer()" aria-label="Start timer" data-i18n-aria="controls.start">
+          <i class="ti ti-player-play" id="main-icon" aria-hidden="true"></i>
+        </button>
+        <button class="btn-icon" onclick="skipPhase()" aria-label="Skip phase" data-i18n-aria="controls.skip">
+          <i class="ti ti-player-skip-forward" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="sessions">
+        <span class="sess-label" data-i18n="sessions.label">Sessions</span>
+        <div class="session-dot" id="dot0"></div>
+        <div class="session-dot" id="dot1"></div>
+        <div class="session-dot" id="dot2"></div>
+        <div class="session-dot" id="dot3"></div>
+      </div>
+
+      <div class="extras-row">
+        <button class="toggle-pill" id="btn-sound" onclick="toggleSound()" aria-label="Toggle sound">
+          <i class="ti ti-volume" id="icon-sound" aria-hidden="true"></i>
+          <span id="lbl-sound" data-i18n="toggles.soundOn">Sound on</span>
+        </button>
+        <button class="toggle-pill" id="btn-notif" onclick="toggleNotif()" aria-label="Toggle notifications">
+          <i class="ti ti-bell" id="icon-notif" aria-hidden="true"></i>
+          <span id="lbl-notif" data-i18n="toggles.notifOff">Notifications</span>
+        </button>
+      </div>
+
+      <div class="settings-row">
+        <div class="setting-card">
+          <span class="setting-label" data-i18n="settings.work">🍅 Pomodoro</span>
+          <div class="setting-control">
+            <button class="btn-sm" onclick="adjustSetting('work',-1)" aria-label="Decrease">−</button>
+            <span class="setting-val" id="set-work">25</span>
+            <button class="btn-sm" onclick="adjustSetting('work',1)" aria-label="Increase">+</button>
+            <span class="suf" data-i18n="settings.minutes">min</span>
+          </div>
+        </div>
+        <div class="setting-card">
+          <span class="setting-label" data-i18n="settings.short">Short</span>
+          <div class="setting-control">
+            <button class="btn-sm" onclick="adjustSetting('short',-1)" aria-label="Decrease">−</button>
+            <span class="setting-val" id="set-short">5</span>
+            <button class="btn-sm" onclick="adjustSetting('short',1)" aria-label="Increase">+</button>
+            <span class="suf" data-i18n="settings.minutes">min</span>
+          </div>
+        </div>
+        <div class="setting-card">
+          <span class="setting-label" data-i18n="settings.long">Long</span>
+          <div class="setting-control">
+            <button class="btn-sm" onclick="adjustSetting('long',-1)" aria-label="Decrease">−</button>
+            <span class="setting-val" id="set-long">15</span>
+            <button class="btn-sm" onclick="adjustSetting('long',1)" aria-label="Increase">+</button>
+            <span class="suf" data-i18n="settings.minutes">min</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

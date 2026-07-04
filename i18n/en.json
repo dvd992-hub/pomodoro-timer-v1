@@ -1,0 +1,56 @@
+{
+  "tabs": {
+    "work": "🍅 Pomodoro",
+    "short": "Short break",
+    "long": "Long break"
+  },
+  "phaseLabel": {
+    "work": "Focus",
+    "short": "Breathe",
+    "long": "Relax"
+  },
+  "controls": {
+    "reset": "Restart",
+    "start": "Start timer",
+    "pause": "Pause timer",
+    "skip": "Skip phase"
+  },
+  "sessions": {
+    "label": "Sessions"
+  },
+  "toggles": {
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "notifOn": "Notifications on",
+    "notifOff": "Notifications"
+  },
+  "settings": {
+    "work": "🍅 Pomodoro",
+    "short": "Short",
+    "long": "Long",
+    "minutes": "min"
+  },
+  "toast": {
+    "workDone": "🍅 Pomodoro completed!",
+    "breakDone": "☕ Break's over! Back to work.",
+    "notifEnabled": "Notifications enabled!",
+    "notifDenied": "Notification permission denied",
+    "notifBlocked": "Notification permission blocked by browser",
+    "notifUnsupported": "Notifications not supported by this browser"
+  },
+  "notification": {
+    "workTitle": "🍅 Pomodoro completed!",
+    "workBody": "Great job! Take a break.",
+    "breakTitle": "☕ Break's over!",
+    "breakBody": "Time to focus again."
+  },
+  "pageTitle": "Pomodoro Timer",
+  "documentTitle": {
+    "work": "Work",
+    "break": "Break"
+  },
+  "a11y": {
+    "heading": "Pomodoro Timer",
+    "ringLabel": "Circular timer"
+  }
+}

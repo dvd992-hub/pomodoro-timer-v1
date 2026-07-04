@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Leaves -->
+  <g fill="#2E7D4F">
+    <ellipse cx="32" cy="11" rx="4" ry="9" transform="rotate(-30 32 11)"/>
+    <ellipse cx="32" cy="9"  rx="4" ry="10"/>
+    <ellipse cx="32" cy="11" rx="4" ry="9" transform="rotate(30 32 11)"/>
+  </g>
+  <!-- Stem -->
+  <path d="M32 14 C34 11 36 10 35 7" stroke="#2E7D4F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Body -->
+  <circle cx="32" cy="38" r="24" fill="#C0392B"/>
+  <!-- Highlight -->
+  <ellipse cx="23" cy="29" rx="7" ry="9" fill="#ffffff" opacity="0.3"/>
+</svg>
